@@ -168,7 +168,7 @@ class Adafruit_VCNL4200:
     als_threshold_high = UnaryStruct(_ALS_THDH, "<H")
     """The 16-bit numerical upper limit for proximity detection.If the proximity reading
     exceeds this threshold and the interrupt is enabled, an interrupt will be triggered."""
-    prox_hd = RWBit(_PS_CONF12, 11)
+    prox_hd = RWBit(_PS_CONF12, 11, register_width=2)
     """The proximity sensor (PS) resolution to high definition (HD). Set to True to enable
     high definition mode (16-bit resolution), False for standard resolution (12-bit)."""
     prox_shutdown = RWBit(_PS_CONF12, 0)  # Bit 0: PS_SD (Proximity Sensor Shutdown)
