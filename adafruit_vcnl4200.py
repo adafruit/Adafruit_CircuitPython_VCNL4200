@@ -214,11 +214,11 @@ class Adafruit_VCNL4200:
     Boosts the proximity sensor's resistance to typical sunlight interference for
     more reliable proximity measurements in bright ambient conditions.
     Set to true to enable boosted sunlight protection, false to disable it."""
-    prox_interrupt_logic_mode = RWBit(_PS_CONF3MS, 7 + 8, register_width=2)
-    """The interrupt logic mode for the proximity sensor (PS). Configures
-    the interrupt output logic mode for the proximity sensor, determining if
-    the interrupt signal is active high or active low. Set to True for active
-    high logic, False for active low logic."""
+    prox_interrupt_logic_mode = RWBit(_PS_CONF3MS, 5 + 8, register_width=2)
+    """The proximity detection logic output mode (PS_MS). When True, the INT pin
+    works as a proximity logic output: it is pulled low when an object is closer
+    than the high threshold and goes back high when it moves past the low
+    threshold. Set to False for normal operation with the interrupt function."""
     prox_cancellation_level = UnaryStruct(
         _PS_CANC_LVL, "<H"
     )  # 16-bit registor for cancellation level
